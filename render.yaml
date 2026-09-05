@@ -1,0 +1,66 @@
+databases: []
+
+services:
+  # Express API + Socket.io backend
+  - type: web
+    name: mediconnect-server
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      # Comma-separate multiple origins (production + Vercel preview URLs)
+      - key: CLIENT_URL
+        sync: false
+      # Set to this service's own public URL once known, e.g. https://mediconnect-server.onrender.com
+      - key: SERVER_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: CLICK_MERCHANT_ID
+        sync: false
+      - key: CLICK_SECRET_KEY
+        sync: false
+      - key: PAYME_MERCHANT_ID
+        sync: false
+      - key: PAYME_SECRET_KEY
+        sync: false
+
+  # Telegram bot (long-polling background worker).
+  # Render's free tier does not include background workers — remove this
+  # service (or upgrade the plan) if you want to stay on the free tier and
+  # run the bot elsewhere, or skip it for now.
+  - type: worker
+    name: mediconnect-bot
+    runtime: node
+    rootDir: bot
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: API_URL
+        sync: false
