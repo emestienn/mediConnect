@@ -21,6 +21,9 @@ module.exports = {
   PAYME_MERCHANT_ID: process.env.PAYME_MERCHANT_ID,
   PAYME_SECRET_KEY: process.env.PAYME_SECRET_KEY,
   CLIENT_URL: process.env.CLIENT_URL || 'http://localhost:3000',
-  SERVER_URL: process.env.SERVER_URL || `http://localhost:${process.env.PORT || 5000}`,
+  // RENDER_EXTERNAL_URL is auto-injected by Render on every web service —
+  // no manual config needed there. SERVER_URL is only for overriding on
+  // other hosts.
+  SERVER_URL: process.env.SERVER_URL || process.env.RENDER_EXTERNAL_URL || `http://localhost:${process.env.PORT || 5000}`,
   NODE_ENV: process.env.NODE_ENV || 'development',
 };

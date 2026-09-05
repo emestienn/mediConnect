@@ -33,8 +33,9 @@ Set these environment variables in the Render dashboard (Blueprint marks them `s
 - `MONGODB_URI` — your Atlas connection string
 - `JWT_SECRET`, `JWT_REFRESH_SECRET` — random 32+ char strings (Render can auto-generate these if using the Blueprint)
 - `CLIENT_URL` — set to `http://localhost:3000` for now; you'll update this after step 2
-- `SERVER_URL` — set to this service's own Render URL once it's assigned, e.g. `https://mediconnect-server.onrender.com` (used to build absolute URLs for uploaded avatars/documents — redeploy after setting it)
 - `TELEGRAM_BOT_TOKEN`, `GEMINI_API_KEY`, SMTP/CLICK/PAYME vars — as needed, see `server/.env.example`
+
+Don't add a `SERVER_URL` env var or try to link it to "this service" in Render's UI — Render already injects `RENDER_EXTERNAL_URL` (the service's own `https://...` URL) into every web service automatically, and the server falls back to it on its own. (Render's "link to service" env var feature only supports linking `host`/`port`/`connectionString`/`hostport`, not a full URL — trying to wire one up manually is what produces a `fromService.property invalid` Blueprint error.)
 
 **Known limitation:** file uploads (avatars, documents, licenses) are written to local disk (`server/uploads`). Render's filesystem is ephemeral — uploaded files are lost on every redeploy/restart unless you attach a [Render persistent disk](https://render.com/docs/disks) to `server/uploads`, or migrate storage to Cloudinary/S3. Fine for a demo, not for real user data.
 
@@ -54,7 +55,7 @@ Deploy. Note the resulting Vercel URL (e.g. `https://mediconnect.vercel.app`).
 
 ## 3. Close the loop
 
-Back in Render, update the backend's `CLIENT_URL` to your real Vercel URL (comma-separate if you need more than one origin, e.g. a custom domain plus Vercel's preview deployments), and set `SERVER_URL` to the backend's own Render URL. Redeploy the backend.
+Back in Render, update the backend's `CLIENT_URL` to your real Vercel URL (comma-separate if you need more than one origin, e.g. a custom domain plus Vercel's preview deployments). Redeploy the backend.
 
 ## 4. Telegram bot (optional)
 

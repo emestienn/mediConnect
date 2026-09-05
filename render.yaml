@@ -25,9 +25,9 @@ services:
       # Comma-separate multiple origins (production + Vercel preview URLs)
       - key: CLIENT_URL
         sync: false
-      # Set to this service's own public URL once known, e.g. https://mediconnect-server.onrender.com
-      - key: SERVER_URL
-        sync: false
+      # SERVER_URL is NOT set here — Render auto-injects RENDER_EXTERNAL_URL
+      # (the service's own https:// URL) into every web service, and
+      # server/src/config/env.js falls back to that automatically.
       - key: GEMINI_API_KEY
         sync: false
       - key: TELEGRAM_BOT_TOKEN
